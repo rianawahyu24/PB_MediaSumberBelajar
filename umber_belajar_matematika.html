@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumber Belajar – Matematika SD Kelas III</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:   #2563EB;
+    --bluelt: #DBEAFE;
+    --green:  #16A34A;
+    --greenlt:#DCFCE7;
+    --orange: #EA580C;
+    --orangelt:#FFEDD5;
+    --purple: #7C3AED;
+    --purplelt:#EDE9FE;
+    --yellow: #CA8A04;
+    --yellowlt:#FEF9C3;
+    --red:    #DC2626;
+    --redlt:  #FEE2E2;
+    --bg:     #F0F9FF;
+    --text:   #1E293B;
+    --muted:  #64748B;
+    --white:  #FFFFFF;
+    --card-radius: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px 0;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #0EA5E9 100%);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 38px;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #FDE68A; }
+  .hero p {
+    color: rgba(255,255,255,0.82);
+    font-size: 15px;
+    font-weight: 600;
+    max-width: 540px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 14px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .section-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: var(--text);
+    margin: 40px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+    opacity: 0.15;
+    border-radius: 2px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 26px 24px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s, box-shadow 0.22s;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.14);
+  }
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+  }
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 17px;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 600;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-top: 14px;
+  }
+
+  /* Color schemes per card */
+  .c-blue .card-accent  { background: var(--blue); }
+  .c-blue .card-icon    { background: var(--bluelt); }
+  .c-blue h3            { color: var(--blue); }
+  .c-blue .card-tag     { background: var(--bluelt); color: var(--blue); }
+
+  .c-green .card-accent { background: var(--green); }
+  .c-green .card-icon   { background: var(--greenlt); }
+  .c-green h3           { color: var(--green); }
+  .c-green .card-tag    { background: var(--greenlt); color: var(--green); }
+
+  .c-orange .card-accent{ background: var(--orange); }
+  .c-orange .card-icon  { background: var(--orangelt); }
+  .c-orange h3          { color: var(--orange); }
+  .c-orange .card-tag   { background: var(--orangelt); color: var(--orange); }
+
+  .c-purple .card-accent{ background: var(--purple); }
+  .c-purple .card-icon  { background: var(--purplelt); }
+  .c-purple h3          { color: var(--purple); }
+  .c-purple .card-tag   { background: var(--purplelt); color: var(--purple); }
+
+  .c-yellow .card-accent{ background: var(--yellow); }
+  .c-yellow .card-icon  { background: var(--yellowlt); }
+  .c-yellow h3          { color: var(--yellow); }
+  .c-yellow .card-tag   { background: var(--yellowlt); color: var(--yellow); }
+
+  .c-red .card-accent   { background: var(--red); }
+  .c-red .card-icon     { background: var(--redlt); }
+  .c-red h3             { color: var(--red); }
+  .c-red .card-tag      { background: var(--redlt); color: var(--red); }
+
+  /* ── DETAIL SECTION: LKPD ── */
+  .detail-box {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 30px 28px;
+    margin-top: 0;
+  }
+  .detail-box h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .zona-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .zona-card {
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .zona-card h5 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .zona-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zona-card li {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.4;
+  }
+  .zona-card li::before {
+    content: '→';
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .z1 { background: var(--greenlt); }
+  .z1 h5 { color: var(--green); }
+  .z1 li::before { color: var(--green); }
+  .z2 { background: var(--yellowlt); }
+  .z2 h5 { color: var(--yellow); }
+  .z2 li::before { color: var(--yellow); }
+  .z3 { background: var(--redlt); }
+  .z3 h5 { color: var(--red); }
+  .z3 li::before { color: var(--red); }
+
+  /* ── BENDA KONKRET GRID ── */
+  .benda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .benda-item {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 12px 14px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    transition: transform 0.18s;
+  }
+  .benda-item:hover { transform: scale(1.04); }
+  .benda-item .icon { font-size: 32px; margin-bottom: 8px; }
+  .benda-item span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+
+  /* ── PERMAINAN SECTION ── */
+  .permainan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .permainan-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: transform 0.18s;
+  }
+  .permainan-card:hover { transform: translateY(-3px); }
+  .permainan-card .p-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: var(--purplelt);
+  }
+  .permainan-card h5 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    color: var(--purple);
+    margin-bottom: 4px;
+  }
+  .permainan-card p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ── REFERENSI / KEMDIKBUD ── */
+  .ref-box {
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    border-radius: var(--card-radius);
+    padding: 28px 28px;
+    color: white;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .ref-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+  }
+  .ref-box h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+  .ref-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .ref-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ref-tag {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 10px;
+  }
+
+  /* ── MEDIA VISUAL SECTION ── */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .media-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    transition: transform 0.18s;
+  }
+  .media-card:hover { transform: translateY(-3px); }
+  .media-card .m-icon {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: var(--orangelt);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 12px;
+  }
+  .media-card h5 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    color: var(--orange);
+    margin-bottom: 5px;
+  }
+  .media-card p {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    max-width: 900px;
+    margin: 48px auto 0;
+    padding: 22px 28px;
+    border-top: 2px solid #BFDBFE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .footer-badge {
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card, .benda-item, .permainan-card, .media-card, .detail-box, .ref-box {
+    animation: fadeUp 0.5s ease both;
+  }
+  .cards-grid .card:nth-child(1) { animation-delay: 0.05s; }
+  .cards-grid .card:nth-child(2) { animation-delay: 0.10s; }
+  .cards-grid .card:nth-child(3) { animation-delay: 0.15s; }
+  .cards-grid .card:nth-child(4) { animation-delay: 0.20s; }
+  .cards-grid .card:nth-child(5) { animation-delay: 0.25s; }
+  .cards-grid .card:nth-child(6) { animation-delay: 0.30s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">RPP Berdiferensiasi · UbD · Kurikulum Merdeka</div>
+  <h1>Sumber <span>Belajar</span><br>Matematika SD</h1>
+  <p>Kelas III – Operasi Hitung Perkalian Bilangan Cacah · Problem Based Learning</p>
+  <div class="hero-meta">
+    <span class="meta-chip">📚 Fase B</span>
+    <span class="meta-chip">⏱ 2 × 35 Menit</span>
+    <span class="meta-chip">🎯 3 Zona Diferensiasi</span>
+    <span class="meta-chip">🏫 Program Studi Informatika · UPI 2026</span>
+  </div>
+</div>
+
+<div class="section-wrap">
+
+  <!-- 1. BUKU -->
+  <div class="section-label" style="color:var(--blue)">📖 Buku Referensi Utama</div>
+  <div class="cards-grid">
+    <div class="card c-blue">
+      <div class="card-accent"></div>
+      <div class="card-icon">📗</div>
+      <h3>Buku Matematika SD Kelas III</h3>
+      <p>Buku teks resmi Kurikulum Merdeka. Memuat konsep perkalian bilangan cacah, latihan soal berjenjang, dan konteks kehidupan nyata yang sesuai Fase B.</p>
+      <span class="card-tag">Kurikulum Merdeka</span>
+    </div>
+    <div class="card c-blue">
+      <div class="card-accent"></div>
+      <div class="card-icon">📘</div>
+      <h3>Panduan Guru – Kemdikbud</h3>
+      <p>Buku panduan guru yang memuat strategi pembelajaran diferensiasi, pengelolaan kelas, dan rubrik penilaian sesuai capaian pembelajaran Fase B.</p>
+      <span class="card-tag">Panduan Resmi</span>
+    </div>
+    <div class="card c-blue">
+      <div class="card-accent"></div>
+      <div class="card-icon">📙</div>
+      <h3>Modul Ajar UbD</h3>
+      <p>Referensi rancangan pembelajaran berbasis Understanding by Design (UbD): Desired Results → Assessment Evidence → Learning Plan.</p>
+      <span class="card-tag">UbD Framework</span>
+    </div>
+  </div>
+
+  <!-- 2. LKPD -->
+  <div class="section-label" style="color:var(--green)">📝 LKPD Buatan Guru – Tiered Task 3 Zona</div>
+  <div class="detail-box">
+    <h4>Lembar Kerja Peserta Didik dirancang berjenjang sesuai kesiapan belajar siswa</h4>
+    <div class="zona-grid">
+      <div class="zona-card z1">
+        <h5>🌸 Zona 1 – Dasar</h5>
+        <ul>
+          <li>Matching card gambar ↔ kalimat perkalian</li>
+          <li>Menyusun kelompok benda konkret</li>
+          <li>Menuliskan hasil perkalian sederhana (1–5)</li>
+          <li>Panduan langkah per langkah + scaffolding intensif</li>
+        </ul>
+      </div>
+      <div class="zona-card z2">
+        <h5>⭐ Zona 2 – Kecakapan</h5>
+        <ul>
+          <li>Soal hitung perkalian mandiri (1–10)</li>
+          <li>Mengubah penjumlahan berulang → perkalian</li>
+          <li>Mengisi tabel perkalian</li>
+          <li>1–2 soal penalaran dasar dengan gambar</li>
+        </ul>
+      </div>
+      <div class="zona-card z3">
+        <h5>🦅 Zona 3 – Tantangan</h5>
+        <ul>
+          <li>Soal cerita kontekstual multi-langkah (HOTS)</li>
+          <li>Membuat soal perkalian sendiri</li>
+          <li>Eksplorasi pola (3×4 = 4×3, mengapa?)</li>
+          <li>Penjelasan tertulis cara penyelesaian</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BENDA KONKRET -->
+  <div class="section-label" style="color:var(--orange)">🧩 Benda-Benda di Sekitar Kelas</div>
+  <div class="benda-grid">
+    <div class="benda-item">
+      <div class="icon">🔵</div>
+      <span>Kelereng</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">📿</div>
+      <span>Manik-Manik</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">🪙</div>
+      <span>Koin</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">🥚</div>
+      <span>Kotak Telur</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">🖊️</div>
+      <span>Stik Es Krim</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">🃏</div>
+      <span>Kartu Gambar</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">🍎</div>
+      <span>Buah-buahan</span>
+    </div>
+    <div class="benda-item">
+      <div class="icon">📦</div>
+      <span>Kotak Kecil</span>
+    </div>
+  </div>
+  <div style="margin-top:12px; background:var(--orangelt); border-radius:14px; padding:14px 18px;">
+    <p style="font-size:13px; font-weight:700; color:var(--orange);">💡 Cara Pakai: Susun benda menjadi beberapa kelompok sama banyak → hitung dengan penjumlahan berulang → perkenalkan notasi perkalian (×). Cocok untuk siswa Zona 1 yang masih memerlukan pengalaman konkret.</p>
+  </div>
+
+  <!-- 4. MEDIA VISUAL -->
+  <div class="section-label" style="color:var(--orange)">🖼️ Media Visual Pembelajaran</div>
+  <div class="media-grid">
+    <div class="media-card">
+      <div class="m-icon">📊</div>
+      <h5>Tabel Perkalian</h5>
+      <p>Poster tabel perkalian 1–10 yang berwarna dan mudah dibaca, dipasang di papan tulis.</p>
+    </div>
+    <div class="media-card">
+      <div class="m-icon">🖼️</div>
+      <h5>Gambar Kelompok Benda</h5>
+      <p>Ilustrasi piring buah, baris kursi, keranjang apel untuk konteks soal cerita.</p>
+    </div>
+    <div class="media-card">
+      <div class="m-icon">🃏</div>
+      <h5>Flash Card Angka</h5>
+      <p>Kartu angka perkalian berwarna-warni untuk permainan cepat dan asesmen lisan.</p>
+    </div>
+    <div class="media-card">
+      <div class="m-icon">🎞️</div>
+      <h5>Slide Presentasi</h5>
+      <p>Visualisasi langkah demi langkah konsep perkalian sebagai penjumlahan berulang.</p>
+    </div>
+    <div class="media-card">
+      <div class="m-icon">✏️</div>
+      <h5>Papan Tulis Interaktif</h5>
+      <p>Demonstrasi langsung: gambar kelompok → kalimat penjumlahan → kalimat perkalian.</p>
+    </div>
+    <div class="media-card">
+      <div class="m-icon">⭐</div>
+      <h5>Paspor Belajar</h5>
+      <p>Dokumen pribadi siswa: zona belajar, capaian, refleksi, dan cap bintang per pertemuan.</p>
+    </div>
+  </div>
+
+  <!-- 5. PERMAINAN EDUKATIF -->
+  <div class="section-label" style="color:var(--purple)">🎮 Permainan Edukatif Matematika</div>
+  <div class="permainan-grid">
+    <div class="permainan-card">
+      <div class="p-icon">⚡</div>
+      <div>
+        <h5>Kuis Cepat Perkalian</h5>
+        <p>Guru menunjuk siswa secara acak untuk menjawab flash card. Zona 1 boleh pakai benda konkret.</p>
+      </div>
+    </div>
+    <div class="permainan-card">
+      <div class="p-icon">🎯</div>
+      <div>
+        <h5>Lempar Bola Perkalian</h5>
+        <p>Siswa melempar bola ke teman lalu menyebutkan soal perkalian yang harus dijawab penerima bola.</p>
+      </div>
+    </div>
+    <div class="permainan-card">
+      <div class="p-icon">🃏</div>
+      <div>
+        <h5>Kartu Domino Perkalian</h5>
+        <p>Mencocokkan kartu soal dengan kartu jawaban dalam format permainan domino berkelompok.</p>
+      </div>
+    </div>
+    <div class="permainan-card">
+      <div class="p-icon">🏆</div>
+      <div>
+        <h5>Papan Skor Kelompok</h5>
+        <p>Tiga kelompok (Bunga, Bintang, Elang) bersaing mengumpulkan poin selama kegiatan inti.</p>
+      </div>
+    </div>
+    <div class="permainan-card">
+      <div class="p-icon">🧩</div>
+      <div>
+        <h5>Puzzle Angka Perkalian</h5>
+        <p>Menyusun potongan puzzle yang memuat soal dan jawaban perkalian menjadi gambar utuh.</p>
+      </div>
+    </div>
+    <div class="permainan-card">
+      <div class="p-icon">🎲</div>
+      <div>
+        <h5>Dadu Perkalian</h5>
+        <p>Lempar dua dadu → kalikan hasilnya. Cocok untuk pemanasan atau kegiatan penutup singkat.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. REFERENSI KEMDIKBUD -->
+  <div class="section-label" style="color:var(--blue)">🔗 Referensi Resmi</div>
+  <div class="ref-box">
+    <div class="ref-icon">🏛️</div>
+    <div>
+      <h4>Panduan Pembelajaran Berdiferensiasi – Kemdikbud</h4>
+      <p>Dokumen resmi Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia yang menjadi landasan penerapan diferensiasi konten, proses, produk, dan lingkungan belajar dalam kerangka Kurikulum Merdeka. Memuat prinsip-prinsip UbD, PBL, dan asesmen formatif berbasis kebutuhan siswa.</p>
+      <div class="ref-tags">
+        <span class="ref-tag">Kurikulum Merdeka</span>
+        <span class="ref-tag">Diferensiasi Pembelajaran</span>
+        <span class="ref-tag">UbD Framework</span>
+        <span class="ref-tag">Problem Based Learning</span>
+        <span class="ref-tag">Asesmen Formatif</span>
+        <span class="ref-tag">Profil Pelajar Pancasila</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>RPP Berdiferensiasi · Matematika SD Kelas III · Perkalian Bilangan Cacah<br>Program Studi Informatika – UPI · Tahun Akademik 2025/2026</p>
+  <span class="footer-badge">UbD · PBL · Kurikulum Merdeka</span>
+</div>
+
+</body>
+</html>
